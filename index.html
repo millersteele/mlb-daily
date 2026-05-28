@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MLB Picks — 2026-05-28</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff; color: #1a1a1a; font-size: 15px; line-height: 1.5;
+    }
+    a { color: inherit; }
+
+    /* ── Layout ── */
+    .page { max-width: 680px; margin: 0 auto; padding-bottom: 60px; }
+
+    /* ── Hero ── */
+    .hero {
+      background: #f9f9f9; border-bottom: 1px solid #eee;
+      padding: 20px 20px 18px;
+    }
+    .hero-row1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .hero-date { font-weight: 700; font-size: 1rem; }
+    .hero-dow  { color: #999; font-size: 0.8rem; }
+    .status-pill {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 100px;
+      color: #fff; background: #10b981;
+    }
+    .hero-meta { font-size: 0.75rem; color: #888; padding: 2px 8px; border-radius: 100px; background: #eee; }
+    .spend-bar-wrap { margin-bottom: 12px; }
+    .spend-bar-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: #888; margin-bottom: 4px; }
+    .spend-bar-labels b { color: #333; }
+    .spend-bar-track { height: 7px; background: #e5e5e5; border-radius: 99px; overflow: hidden; }
+    .spend-bar-fill  { height: 100%; border-radius: 99px; background: #10b981; }
+    .top-play-box {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 12px;
+    }
+    .top-play-emoji { font-size: 1.2rem; line-height: 1.4; }
+    .top-play-kicker { font-size: 0.65rem; font-weight: 700; color: #d97706; text-transform: uppercase; letter-spacing: .05em; }
+    .top-play-main { font-size: 0.9rem; font-weight: 700; }
+    .top-play-sub  { font-size: 0.72rem; color: #888; margin-top: 1px; }
+
+    /* ── Sections ── */
+    .section { padding: 20px 20px 0; }
+    .section-title {
+      font-size: 0.65rem; font-weight: 700; color: #aaa;
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px;
+    }
+
+    /* ── Play cards ── */
+    .play-card {
+      border: 1px solid #e8e8e8; border-left: 4px solid #10b981;
+      border-radius: 8px; padding: 14px; margin-bottom: 10px; background: #fff;
+    }
+    .play-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .play-card-badges { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .bet-badge {
+      font-size: 0.67rem; font-weight: 700; padding: 2px 6px;
+      border-radius: 4px; border: 1px solid;
+    }
+    .bg-blue   { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+    .bg-violet { background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe; }
+    .bg-orange { background:#fff7ed; color:#c2410c; border-color:#fed7aa; }
+    .bg-gray   { background:#f5f5f5; color:#555;    border-color:#e5e5e5; }
+    .pass-badge { font-size:0.67rem; color:#aaa; border:1px solid #e5e5e5; border-radius:4px; padding:2px 6px; }
+    .play-pick { font-size:1rem; font-weight:700; }
+    .play-odds { color:#10b981; }
+    .play-book { font-size:0.75rem; color:#aaa; font-weight:400; }
+    .play-meta { font-size:0.75rem; color:#888; margin-top:2px; }
+    .play-stake { text-align:right; flex-shrink:0; }
+    .stake-amount { font-size:1.1rem; font-weight:700; }
+    .stake-label  { font-size:0.7rem; color:#aaa; }
+    .conf-bar-wrap { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .conf-bar-track { flex:1; height:6px; background:#f0f0f0; border-radius:99px; overflow:hidden; }
+    .conf-bar-fill  { height:100%; border-radius:99px; }
+    .conf-label { font-size:0.7rem; font-family:monospace; color:#aaa; width:32px; flex-shrink:0; }
+    .play-proj { font-size:0.72rem; color:#bbb; }
+
+    /* Analysis toggle */
+    details.analysis-toggle { margin-top:8px; }
+    details.analysis-toggle summary {
+      font-size:0.72rem; color:#aaa; cursor:pointer; list-style:none; user-select:none;
+    }
+    details.analysis-toggle summary::before { content:"▶ "; }
+    details[open].analysis-toggle summary::before { content:"▼ "; }
+    .rationale-list { margin:8px 0 8px 16px; }
+    .rationale-list li { font-size:0.78rem; color:#555; margin-bottom:4px; }
+    .chips { display:flex; flex-wrap:wrap; gap:4px; }
+    .chip { font-size:0.67rem; background:#f5f5f5; border:1px solid #e5e5e5; color:#888; padding:2px 7px; border-radius:99px; }
+
+    /* ── Parlays ── */
+    .parlay-card {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border:1px solid #e8e8e8; border-radius:8px; padding:12px 14px; margin-bottom:8px;
+    }
+    .parlay-legs { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .leg { font-size:0.78rem; background:#f5f5f5; color:#333; padding:3px 8px; border-radius:4px; font-weight:500; }
+    .plus { color:#ccc; font-size:0.85rem; }
+    .parlay-right { text-align:right; flex-shrink:0; }
+    .parlay-odds { font-size:1.25rem; font-weight:700; color:#10b981; font-family:monospace; line-height:1; }
+    .parlay-stake { font-size:0.72rem; color:#aaa; }
+
+    /* ── Spend breakdown ── */
+    .spend-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #f5f5f5; }
+    .spend-row:last-child { border-bottom:none; }
+    .spend-row-inner { flex:1; }
+    .spend-label { font-size:0.82rem; color:#555; margin-bottom:4px; }
+    .spend-mini-track { height:4px; background:#f0f0f0; border-radius:99px; overflow:hidden; }
+    .spend-mini-fill  { height:100%; background:#60a5fa; border-radius:99px; }
+    .spend-amount { font-size:0.82rem; font-family:monospace; font-weight:600; color:#333; width:36px; text-align:right; flex-shrink:0; }
+    .spend-total { display:flex; justify-content:space-between; padding:10px 0 0; font-weight:700; font-size:0.85rem; }
+
+    /* ── Toggle sections ── */
+    .toggle-section { padding: 0 20px; margin-top: 16px; }
+    .toggle-btn {
+      display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+      font-size:0.85rem; font-weight:500; color:#555; background:none; border:none;
+      cursor:pointer; padding:8px 0;
+    }
+    .toggle-btn:hover { color:#1a1a1a; }
+    .toggle-arrow { color:#aaa; font-size:0.7rem; transition:transform .15s; }
+    .toggle-content { display:none; margin-top:8px; }
+    .toggle-content.open { display:block; }
+
+    /* ── Slate table ── */
+    .slate-table { width:100%; font-size:0.75rem; border-collapse:collapse; }
+    .slate-table th { text-align:left; padding:6px 8px; color:#aaa; font-weight:500; border-bottom:1px solid #eee; }
+    .slate-table td { padding:6px 8px; border-bottom:1px solid #f5f5f5; }
+    .slate-table tr:last-child td { border-bottom:none; }
+    .row-play td { background:#f0fdf4; }
+    .row-near td { background:#fffbeb; }
+    .td-matchup { font-weight:500; color:#222; white-space:nowrap; }
+    .td-time { color:#aaa; white-space:nowrap; }
+    .td-ml { font-family:monospace; color:#555; text-align:right; }
+    .status-play { color:#15803d; font-weight:700; }
+    .status-near { color:#b45309; }
+    .status-pass { color:#bbb; }
+
+    /* ── Near misses ── */
+    .near-miss-card {
+      display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
+      padding:10px 0; border-bottom:1px solid #f5f5f5;
+    }
+    .near-miss-card:last-child { border-bottom:none; }
+    .nm-label { font-size:0.82rem; font-weight:500; color:#777; }
+    .nm-meta  { font-size:0.72rem; color:#aaa; margin-top:2px; }
+    .nm-reason { font-size:0.72rem; color:#aaa; text-align:right; flex-shrink:0; max-width:160px; }
+
+    /* ── Footer ── */
+    .page-footer { padding:24px 20px 0; font-size:0.7rem; color:#ccc; }
+
+    /* ── Dots ── */
+    .dots { display:inline-flex; gap:3px; }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:50%; }
+    .dot.filled { background:#10b981; }
+    .dot.empty  { background:#e5e5e5; }
+
+    @media (max-width:480px) {
+      .hero { padding:16px; }
+      .section, .toggle-section { padding-left:14px; padding-right:14px; }
+      .td-ml { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-row1">
+      <span class="hero-date">2026-05-28</span>
+      <span class="hero-dow">Thursday</span>
+      <span class="status-pill">3 PASSES COMPLETE</span>
+      <span class="hero-meta">3 plays · $130 spent</span>
+    </div>
+    <div class="spend-bar-wrap">
+      <div class="spend-bar-labels">
+        <span>Daily spend</span>
+        <span><b>$130 / $200</b> hard cap</span>
+      </div>
+      <div class="spend-bar-track">
+        <div class="spend-bar-fill" style="width:65%"></div>
+      </div>
+    </div>
+    <div class="top-play-box">
+      <span class="top-play-emoji">🔥</span>
+      <div>
+        <p class="top-play-kicker">Top Play</p>
+        <p class="top-play-main">ATL ML -107 DK — 8.0/10</p>
+        <p class="top-play-sub">ATL 36-18 priced at pick-em vs BOS 22-30</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Plays -->
+  <div class="section">
+    <h2 class="section-title">Today's Plays</h2>
+    
+    <div class="play-card" style="border-left-color:#10b981">
+      <div class="play-card-top">
+        <div>
+          <div class="play-card-badges"><span class="bet-badge bg-blue">ML</span> </div>
+          <p class="play-pick">ATL <span class="play-odds">-107</span> <span class="play-book">DK</span></p>
+          <p class="play-meta">ATL @ BOS · 6:46 PM ET</p>
+        </div>
+        <div class="play-stake">
+          <p class="stake-amount">$20</p>
+          <p class="stake-label">stake</p>
+        </div>
+      </div>
+      
+    <div class="conf-bar-wrap">
+      <div class="conf-bar-track"><div class="conf-bar-fill" style="width:80%;background:#10b981"></div></div>
+      <span class="conf-label">8.0/10</span>
+    </div>
+      <p class="play-proj">Proj: ATL 5 – BOS 3</p>
+      <details class="analysis-toggle">
+        <summary>Analysis</summary>
+        <ul class="rationale-list"><li>ATL 36-18 vs BOS 22-30 — 14-game record gap at pick-em</li><li>Strider elite K-arm vs Suarez second tier</li><li>All blind spots clear</li></ul>
+        <div class="chips"><span class="chip">BS#11 ✅</span><span class="chip">BS#9 ✅</span></div>
+      </details>
+    </div>
+
+    <div class="play-card" style="border-left-color:#f59e0b">
+      <div class="play-card-top">
+        <div>
+          <div class="play-card-badges"><span class="bet-badge bg-violet">RL</span> </div>
+          <p class="play-pick">MIL -1.5 <span class="play-odds">+114</span> <span class="play-book">DK</span></p>
+          <p class="play-meta">STL @ MIL · 7:41 PM ET</p>
+        </div>
+        <div class="play-stake">
+          <p class="stake-amount">$20</p>
+          <p class="stake-label">stake</p>
+        </div>
+      </div>
+      
+    <div class="conf-bar-wrap">
+      <div class="conf-bar-track"><div class="conf-bar-fill" style="width:75%;background:#f59e0b"></div></div>
+      <span class="conf-label">7.5/10</span>
+    </div>
+      <p class="play-proj">Proj: MIL 5 – STL 2</p>
+      <details class="analysis-toggle">
+        <summary>Analysis</summary>
+        <ul class="rationale-list"><li>MIL 31-20 at home, plus-money RL</li><li>BS#1 bans STL ML; MIL -192 violates cap</li><li>BS#10: MIL likely 4+ RPG</li></ul>
+        <div class="chips"><span class="chip">BS#1 applied</span><span class="chip">BS#10 ✅</span></div>
+      </details>
+    </div>
+
+    <div class="play-card" style="border-left-color:#f59e0b">
+      <div class="play-card-top">
+        <div>
+          <div class="play-card-badges"><span class="bet-badge bg-violet">RL</span> <span class="pass-badge">Pass 2</span></div>
+          <p class="play-pick">CIN -1.5 <span class="play-odds">+148</span> <span class="play-book">DK</span></p>
+          <p class="play-meta">CIN @ NYM · 7:11 PM ET</p>
+        </div>
+        <div class="play-stake">
+          <p class="stake-amount">$20</p>
+          <p class="stake-label">stake</p>
+        </div>
+      </div>
+      
+    <div class="conf-bar-wrap">
+      <div class="conf-bar-track"><div class="conf-bar-fill" style="width:75%;background:#f59e0b"></div></div>
+      <span class="conf-label">7.5/10</span>
+    </div>
+      <p class="play-proj">Proj: CIN 4 – NYM 1</p>
+      <details class="analysis-toggle">
+        <summary>Analysis</summary>
+        <ul class="rationale-list"><li>Burns (elite, 7 IP) vs Peterson (mediocre, 5.2 IP)</li><li>CIN RH-heavy lineup vs Peterson LHP</li><li>27¢ premium over ML justified</li></ul>
+        <div class="chips"><span class="chip">BS#9 ✅</span><span class="chip">Walk-off mitigated</span></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Parlays -->
+  <div class="section"><h2 class="section-title">Parlays</h2>
+    <div class="parlay-card">
+      <div class="parlay-legs"><span class="leg">ATL ML</span> <span class='plus'>＋</span> <span class="leg">TOR TT U3.5</span></div>
+      <div class="parlay-right">
+        <p class="parlay-odds">+306</p>
+        <p class="parlay-stake">$10</p>
+      </div>
+    </div>
+
+    <div class="parlay-card">
+      <div class="parlay-legs"><span class="leg">ATL ML</span> <span class='plus'>＋</span> <span class="leg">CHC TT U3.5</span></div>
+      <div class="parlay-right">
+        <p class="parlay-odds">+278</p>
+        <p class="parlay-stake">$10</p>
+      </div>
+    </div>
+
+    <div class="parlay-card">
+      <div class="parlay-legs"><span class="leg">ATL ML</span> <span class='plus'>＋</span> <span class="leg">CIN RL -1.5</span></div>
+      <div class="parlay-right">
+        <p class="parlay-odds">+373</p>
+        <p class="parlay-stake">$10</p>
+      </div>
+    </div></div>
+
+  <!-- Spend Breakdown -->
+  <div class="section"><h2 class="section-title">Spend Breakdown</h2><div class="spend-box">
+    <div class="spend-row">
+      <div class="spend-row-inner">
+        <p class="spend-label">Game lines (2 plays)</p>
+        <div class="spend-mini-track"><div class="spend-mini-fill" style="width:20%"></div></div>
+      </div>
+      <span class="spend-amount">$40</span>
+    </div>
+
+    <div class="spend-row">
+      <div class="spend-row-inner">
+        <p class="spend-label">Team totals (2 plays)</p>
+        <div class="spend-mini-track"><div class="spend-mini-fill" style="width:20%"></div></div>
+      </div>
+      <span class="spend-amount">$40</span>
+    </div>
+
+    <div class="spend-row">
+      <div class="spend-row-inner">
+        <p class="spend-label">Run line Pass 2</p>
+        <div class="spend-mini-track"><div class="spend-mini-fill" style="width:10%"></div></div>
+      </div>
+      <span class="spend-amount">$20</span>
+    </div>
+
+    <div class="spend-row">
+      <div class="spend-row-inner">
+        <p class="spend-label">2-leg parlays</p>
+        <div class="spend-mini-track"><div class="spend-mini-fill" style="width:15%"></div></div>
+      </div>
+      <span class="spend-amount">$30</span>
+    </div><div class="spend-total"><span>Total</span><span>$130 ✅</span></div></div></div>
+
+  <!-- Full Slate (toggle) -->
+  <div class="toggle-section"><button class="toggle-btn" onclick="toggle(this)"><span class="toggle-arrow">▶</span> Full Slate (6 games)</button><div class="toggle-content"><div style="overflow-x:auto"><table class="slate-table"><thead><tr><th>Game</th><th>Time</th><th style="text-align:right">Away</th><th style="text-align:right">Home</th><th>Result</th></tr></thead><tbody>
+    <tr class="row-play">
+      <td class="td-matchup">ATL @ BOS</td>
+      <td class="td-time">6:46</td>
+      <td class="td-ml">-107</td>
+      <td class="td-ml">-112</td>
+      <td><span class="status-play">ATL ML -107</span></td>
+    </tr>
+
+    <tr class="row-play">
+      <td class="td-matchup">STL @ MIL</td>
+      <td class="td-time">7:41</td>
+      <td class="td-ml">+157</td>
+      <td class="td-ml">-192</td>
+      <td><span class="status-play">MIL -1.5 RL +114</span></td>
+    </tr>
+
+    <tr class="row-play">
+      <td class="td-matchup">CIN @ NYM</td>
+      <td class="td-time">7:11</td>
+      <td class="td-ml">-126</td>
+      <td class="td-ml">+105</td>
+      <td><span class="status-play">CIN RL -1.5 +148</span></td>
+    </tr>
+
+    <tr class="row-near">
+      <td class="td-matchup">PHI @ SD</td>
+      <td class="td-time">9:41</td>
+      <td class="td-ml">-104</td>
+      <td class="td-ml">-115</td>
+      <td><span class="status-near">⚠ Near-miss</span></td>
+    </tr>
+
+    <tr class="">
+      <td class="td-matchup">NYY @ KC</td>
+      <td class="td-time">7:41</td>
+      <td class="td-ml">-205</td>
+      <td class="td-ml">+168</td>
+      <td><span class="status-pass">NYY -205 violates -160 cap</span></td>
+    </tr>
+
+    <tr class="">
+      <td class="td-matchup">COL @ LAD</td>
+      <td class="td-time">10:11</td>
+      <td class="td-ml">+194</td>
+      <td class="td-ml">-239</td>
+      <td><span class="status-pass">LAD -239 violates cap</span></td>
+    </tr></tbody></table></div></div></div>
+
+  <!-- Near Misses (toggle) -->
+  <div class="toggle-section"><button class="toggle-btn" onclick="toggle(this)"><span class="toggle-arrow">▶</span> Near-Misses (1)</button><div class="toggle-content">
+        <div class="near-miss-card">
+          <div>
+            <p class="nm-label">PHI ML -101 FD</p>
+            <p class="nm-meta">PHI @ SD · 7.5 conf</p>
+          </div>
+          <span class="nm-reason">Late game 9pm ET rule</span>
+        </div></div></div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <p>Scraped: 2026-05-26T14:38 UTC</p>
+    <p style="margin-top:4px">Pass 3 complete — no new plays.</p>
+    <p style="margin-top:8px"><a href="https://millersteele.com">millersteele.com</a></p>
+  </div>
+
+</div>
+<script>
+  function toggle(btn) {
+    var content = btn.nextElementSibling;
+    var arrow   = btn.querySelector('.toggle-arrow');
+    var open    = content.classList.toggle('open');
+    arrow.textContent = open ? '▼' : '▶';
+  }
+</script>
+</body>
+</html>
